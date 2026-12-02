@@ -247,7 +247,6 @@ export type LaborOrderByWithRelationInput = {
   hourlyRate?: Prisma.SortOrderInput | Prisma.SortOrder
   performedAt?: Prisma.SortOrder
   repair?: Prisma.RepairOrderByWithRelationInput
-  _relevance?: Prisma.LaborOrderByRelevanceInput
 }
 
 export type LaborWhereUniqueInput = Prisma.AtLeast<{
@@ -346,12 +345,6 @@ export type LaborUncheckedUpdateManyInput = {
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hourlyRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   performedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type LaborOrderByRelevanceInput = {
-  fields: Prisma.LaborOrderByRelevanceFieldEnum | Prisma.LaborOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type LaborCountOrderByAggregateInput = {
@@ -551,7 +544,25 @@ export type LaborSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["labor"]>
 
+export type LaborSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  laborId?: boolean
+  repairId?: boolean
+  description?: boolean
+  hours?: boolean
+  hourlyRate?: boolean
+  performedAt?: boolean
+  repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["labor"]>
 
+export type LaborSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  laborId?: boolean
+  repairId?: boolean
+  description?: boolean
+  hours?: boolean
+  hourlyRate?: boolean
+  performedAt?: boolean
+  repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["labor"]>
 
 export type LaborSelectScalar = {
   laborId?: boolean
@@ -564,6 +575,12 @@ export type LaborSelectScalar = {
 
 export type LaborOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"laborId" | "repairId" | "description" | "hours" | "hourlyRate" | "performedAt", ExtArgs["result"]["labor"]>
 export type LaborInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
+}
+export type LaborIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
+}
+export type LaborIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
 }
 
@@ -697,6 +714,30 @@ export interface LaborDelegate<ExtArgs extends runtime.Types.Extensions.Internal
   createMany<T extends LaborCreateManyArgs>(args?: Prisma.SelectSubset<T, LaborCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Labors and returns the data saved in the database.
+   * @param {LaborCreateManyAndReturnArgs} args - Arguments to create many Labors.
+   * @example
+   * // Create many Labors
+   * const labor = await prisma.labor.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Labors and only return the `laborId`
+   * const laborWithLaborIdOnly = await prisma.labor.createManyAndReturn({
+   *   select: { laborId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends LaborCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, LaborCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LaborPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Labor.
    * @param {LaborDeleteArgs} args - Arguments to delete one Labor.
    * @example
@@ -759,6 +800,36 @@ export interface LaborDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * 
    */
   updateMany<T extends LaborUpdateManyArgs>(args: Prisma.SelectSubset<T, LaborUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Labors and returns the data updated in the database.
+   * @param {LaborUpdateManyAndReturnArgs} args - Arguments to update many Labors.
+   * @example
+   * // Update many Labors
+   * const labor = await prisma.labor.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Labors and only return the `laborId`
+   * const laborWithLaborIdOnly = await prisma.labor.updateManyAndReturn({
+   *   select: { laborId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends LaborUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, LaborUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LaborPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Labor.
@@ -1193,6 +1264,29 @@ export type LaborCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Labor createManyAndReturn
+ */
+export type LaborCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Labor
+   */
+  select?: Prisma.LaborSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Labor
+   */
+  omit?: Prisma.LaborOmit<ExtArgs> | null
+  /**
+   * The data used to create many Labors.
+   */
+  data: Prisma.LaborCreateManyInput | Prisma.LaborCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LaborIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * Labor update
  */
 export type LaborUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1234,6 +1328,36 @@ export type LaborUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Labors to update.
    */
   limit?: number
+}
+
+/**
+ * Labor updateManyAndReturn
+ */
+export type LaborUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Labor
+   */
+  select?: Prisma.LaborSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Labor
+   */
+  omit?: Prisma.LaborOmit<ExtArgs> | null
+  /**
+   * The data used to update Labors.
+   */
+  data: Prisma.XOR<Prisma.LaborUpdateManyMutationInput, Prisma.LaborUncheckedUpdateManyInput>
+  /**
+   * Filter which Labors to update
+   */
+  where?: Prisma.LaborWhereInput
+  /**
+   * Limit how many Labors to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LaborIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

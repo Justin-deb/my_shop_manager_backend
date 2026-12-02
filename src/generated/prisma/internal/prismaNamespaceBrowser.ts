@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from "../models.js"
-export type * from "./prismaNamespace.js"
+export type * from '../models.js'
+export type * from './prismaNamespace.js'
 
 export const Decimal = runtime.Decimal
 
@@ -334,134 +334,10 @@ export const NullsOrder = {
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
-export const LaborOrderByRelevanceFieldEnum = {
-  description: 'description'
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
 } as const
 
-export type LaborOrderByRelevanceFieldEnum = (typeof LaborOrderByRelevanceFieldEnum)[keyof typeof LaborOrderByRelevanceFieldEnum]
-
-
-export const PaymentOrderByRelevanceFieldEnum = {
-  reference: 'reference'
-} as const
-
-export type PaymentOrderByRelevanceFieldEnum = (typeof PaymentOrderByRelevanceFieldEnum)[keyof typeof PaymentOrderByRelevanceFieldEnum]
-
-
-export const PaymentMethodOrderByRelevanceFieldEnum = {
-  name: 'name'
-} as const
-
-export type PaymentMethodOrderByRelevanceFieldEnum = (typeof PaymentMethodOrderByRelevanceFieldEnum)[keyof typeof PaymentMethodOrderByRelevanceFieldEnum]
-
-
-export const PieceOrderByRelevanceFieldEnum = {
-  name: 'name',
-  details: 'details'
-} as const
-
-export type PieceOrderByRelevanceFieldEnum = (typeof PieceOrderByRelevanceFieldEnum)[keyof typeof PieceOrderByRelevanceFieldEnum]
-
-
-export const PositionOrderByRelevanceFieldEnum = {
-  name: 'name'
-} as const
-
-export type PositionOrderByRelevanceFieldEnum = (typeof PositionOrderByRelevanceFieldEnum)[keyof typeof PositionOrderByRelevanceFieldEnum]
-
-
-export const ProductOrderByRelevanceFieldEnum = {
-  manufacturer: 'manufacturer',
-  model: 'model',
-  name: 'name',
-  photoUrl: 'photoUrl'
-} as const
-
-export type ProductOrderByRelevanceFieldEnum = (typeof ProductOrderByRelevanceFieldEnum)[keyof typeof ProductOrderByRelevanceFieldEnum]
-
-
-export const ProductTypeOrderByRelevanceFieldEnum = {
-  name: 'name'
-} as const
-
-export type ProductTypeOrderByRelevanceFieldEnum = (typeof ProductTypeOrderByRelevanceFieldEnum)[keyof typeof ProductTypeOrderByRelevanceFieldEnum]
-
-
-export const RepairOrderByRelevanceFieldEnum = {
-  notes: 'notes',
-  problemDescription: 'problemDescription'
-} as const
-
-export type RepairOrderByRelevanceFieldEnum = (typeof RepairOrderByRelevanceFieldEnum)[keyof typeof RepairOrderByRelevanceFieldEnum]
-
-
-export const RoleOrderByRelevanceFieldEnum = {
-  name: 'name'
-} as const
-
-export type RoleOrderByRelevanceFieldEnum = (typeof RoleOrderByRelevanceFieldEnum)[keyof typeof RoleOrderByRelevanceFieldEnum]
-
-
-export const ShopOrderByRelevanceFieldEnum = {
-  name: 'name',
-  address: 'address',
-  phoneNumber: 'phoneNumber',
-  email: 'email',
-  photoUrl: 'photoUrl'
-} as const
-
-export type ShopOrderByRelevanceFieldEnum = (typeof ShopOrderByRelevanceFieldEnum)[keyof typeof ShopOrderByRelevanceFieldEnum]
-
-
-export const StatusOrderByRelevanceFieldEnum = {
-  name: 'name'
-} as const
-
-export type StatusOrderByRelevanceFieldEnum = (typeof StatusOrderByRelevanceFieldEnum)[keyof typeof StatusOrderByRelevanceFieldEnum]
-
-
-export const UserOrderByRelevanceFieldEnum = {
-  firstName: 'firstName',
-  middleName: 'middleName',
-  lastName: 'lastName',
-  secondLastName: 'secondLastName',
-  email: 'email',
-  passwordHash: 'passwordHash'
-} as const
-
-export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
-
-
-export const WarehouseOrderByRelevanceFieldEnum = {
-  notes: 'notes'
-} as const
-
-export type WarehouseOrderByRelevanceFieldEnum = (typeof WarehouseOrderByRelevanceFieldEnum)[keyof typeof WarehouseOrderByRelevanceFieldEnum]
-
-
-export const CustomerOrderByRelevanceFieldEnum = {
-  firstName: 'firstName',
-  middleName: 'middleName',
-  lastName: 'lastName',
-  secondLastName: 'secondLastName',
-  phoneNumber: 'phoneNumber',
-  email: 'email'
-} as const
-
-export type CustomerOrderByRelevanceFieldEnum = (typeof CustomerOrderByRelevanceFieldEnum)[keyof typeof CustomerOrderByRelevanceFieldEnum]
-
-
-export const CustomerProductOrderByRelevanceFieldEnum = {
-  serialNumber: 'serialNumber',
-  name: 'name'
-} as const
-
-export type CustomerProductOrderByRelevanceFieldEnum = (typeof CustomerProductOrderByRelevanceFieldEnum)[keyof typeof CustomerProductOrderByRelevanceFieldEnum]
-
-
-export const PaymentStatusOrderByRelevanceFieldEnum = {
-  name: 'name'
-} as const
-
-export type PaymentStatusOrderByRelevanceFieldEnum = (typeof PaymentStatusOrderByRelevanceFieldEnum)[keyof typeof PaymentStatusOrderByRelevanceFieldEnum]
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 

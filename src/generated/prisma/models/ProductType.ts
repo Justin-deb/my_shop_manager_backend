@@ -199,7 +199,6 @@ export type ProductTypeOrderByWithRelationInput = {
   typeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   products?: Prisma.ProductOrderByRelationAggregateInput
-  _relevance?: Prisma.ProductTypeOrderByRelevanceInput
 }
 
 export type ProductTypeWhereUniqueInput = Prisma.AtLeast<{
@@ -268,12 +267,6 @@ export type ProductTypeUncheckedUpdateManyInput = {
 export type ProductTypeScalarRelationFilter = {
   is?: Prisma.ProductTypeWhereInput
   isNot?: Prisma.ProductTypeWhereInput
-}
-
-export type ProductTypeOrderByRelevanceInput = {
-  fields: Prisma.ProductTypeOrderByRelevanceFieldEnum | Prisma.ProductTypeOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type ProductTypeCountOrderByAggregateInput = {
@@ -385,7 +378,15 @@ export type ProductTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   _count?: boolean | Prisma.ProductTypeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productType"]>
 
+export type ProductTypeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  typeId?: boolean
+  name?: boolean
+}, ExtArgs["result"]["productType"]>
 
+export type ProductTypeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  typeId?: boolean
+  name?: boolean
+}, ExtArgs["result"]["productType"]>
 
 export type ProductTypeSelectScalar = {
   typeId?: boolean
@@ -397,6 +398,8 @@ export type ProductTypeInclude<ExtArgs extends runtime.Types.Extensions.Internal
   products?: boolean | Prisma.ProductType$productsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductTypeCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type ProductTypeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ProductTypeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $ProductTypePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ProductType"
@@ -524,6 +527,30 @@ export interface ProductTypeDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends ProductTypeCreateManyArgs>(args?: Prisma.SelectSubset<T, ProductTypeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many ProductTypes and returns the data saved in the database.
+   * @param {ProductTypeCreateManyAndReturnArgs} args - Arguments to create many ProductTypes.
+   * @example
+   * // Create many ProductTypes
+   * const productType = await prisma.productType.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many ProductTypes and only return the `typeId`
+   * const productTypeWithTypeIdOnly = await prisma.productType.createManyAndReturn({
+   *   select: { typeId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends ProductTypeCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ProductTypeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductTypePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a ProductType.
    * @param {ProductTypeDeleteArgs} args - Arguments to delete one ProductType.
    * @example
@@ -586,6 +613,36 @@ export interface ProductTypeDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends ProductTypeUpdateManyArgs>(args: Prisma.SelectSubset<T, ProductTypeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more ProductTypes and returns the data updated in the database.
+   * @param {ProductTypeUpdateManyAndReturnArgs} args - Arguments to update many ProductTypes.
+   * @example
+   * // Update many ProductTypes
+   * const productType = await prisma.productType.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more ProductTypes and only return the `typeId`
+   * const productTypeWithTypeIdOnly = await prisma.productType.updateManyAndReturn({
+   *   select: { typeId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends ProductTypeUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ProductTypeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductTypePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one ProductType.
@@ -1016,6 +1073,25 @@ export type ProductTypeCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * ProductType createManyAndReturn
+ */
+export type ProductTypeCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductType
+   */
+  select?: Prisma.ProductTypeSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductType
+   */
+  omit?: Prisma.ProductTypeOmit<ExtArgs> | null
+  /**
+   * The data used to create many ProductTypes.
+   */
+  data: Prisma.ProductTypeCreateManyInput | Prisma.ProductTypeCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * ProductType update
  */
 export type ProductTypeUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1045,6 +1121,32 @@ export type ProductTypeUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inter
  * ProductType updateMany
  */
 export type ProductTypeUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update ProductTypes.
+   */
+  data: Prisma.XOR<Prisma.ProductTypeUpdateManyMutationInput, Prisma.ProductTypeUncheckedUpdateManyInput>
+  /**
+   * Filter which ProductTypes to update
+   */
+  where?: Prisma.ProductTypeWhereInput
+  /**
+   * Limit how many ProductTypes to update.
+   */
+  limit?: number
+}
+
+/**
+ * ProductType updateManyAndReturn
+ */
+export type ProductTypeUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductType
+   */
+  select?: Prisma.ProductTypeSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductType
+   */
+  omit?: Prisma.ProductTypeOmit<ExtArgs> | null
   /**
    * The data used to update ProductTypes.
    */

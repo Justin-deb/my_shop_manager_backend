@@ -642,7 +642,27 @@ export type AssignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assignment"]>
 
+export type AssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  assignmentId?: boolean
+  repairId?: boolean
+  userId?: boolean
+  shopId?: boolean
+  assignedAt?: boolean
+  finishedAt?: boolean
+  repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
+  employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["assignment"]>
 
+export type AssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  assignmentId?: boolean
+  repairId?: boolean
+  userId?: boolean
+  shopId?: boolean
+  assignedAt?: boolean
+  finishedAt?: boolean
+  repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
+  employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["assignment"]>
 
 export type AssignmentSelectScalar = {
   assignmentId?: boolean
@@ -655,6 +675,14 @@ export type AssignmentSelectScalar = {
 
 export type AssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"assignmentId" | "repairId" | "userId" | "shopId" | "assignedAt" | "finishedAt", ExtArgs["result"]["assignment"]>
 export type AssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
+  employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+}
+export type AssignmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
+  employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+}
+export type AssignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   repair?: boolean | Prisma.RepairDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
 }
@@ -790,6 +818,30 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends AssignmentCreateManyArgs>(args?: Prisma.SelectSubset<T, AssignmentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Assignments and returns the data saved in the database.
+   * @param {AssignmentCreateManyAndReturnArgs} args - Arguments to create many Assignments.
+   * @example
+   * // Create many Assignments
+   * const assignment = await prisma.assignment.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Assignments and only return the `assignmentId`
+   * const assignmentWithAssignmentIdOnly = await prisma.assignment.createManyAndReturn({
+   *   select: { assignmentId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends AssignmentCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, AssignmentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Assignment.
    * @param {AssignmentDeleteArgs} args - Arguments to delete one Assignment.
    * @example
@@ -852,6 +904,36 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends AssignmentUpdateManyArgs>(args: Prisma.SelectSubset<T, AssignmentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Assignments and returns the data updated in the database.
+   * @param {AssignmentUpdateManyAndReturnArgs} args - Arguments to update many Assignments.
+   * @example
+   * // Update many Assignments
+   * const assignment = await prisma.assignment.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Assignments and only return the `assignmentId`
+   * const assignmentWithAssignmentIdOnly = await prisma.assignment.updateManyAndReturn({
+   *   select: { assignmentId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends AssignmentUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, AssignmentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Assignment.
@@ -1287,6 +1369,29 @@ export type AssignmentCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * Assignment createManyAndReturn
+ */
+export type AssignmentCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Assignment
+   */
+  select?: Prisma.AssignmentSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Assignment
+   */
+  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * The data used to create many Assignments.
+   */
+  data: Prisma.AssignmentCreateManyInput | Prisma.AssignmentCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * Assignment update
  */
 export type AssignmentUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1328,6 +1433,36 @@ export type AssignmentUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Assignments to update.
    */
   limit?: number
+}
+
+/**
+ * Assignment updateManyAndReturn
+ */
+export type AssignmentUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Assignment
+   */
+  select?: Prisma.AssignmentSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Assignment
+   */
+  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * The data used to update Assignments.
+   */
+  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyInput>
+  /**
+   * Filter which Assignments to update
+   */
+  where?: Prisma.AssignmentWhereInput
+  /**
+   * Limit how many Assignments to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

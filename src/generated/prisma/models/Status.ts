@@ -199,7 +199,6 @@ export type StatusOrderByWithRelationInput = {
   statusId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   repairs?: Prisma.RepairOrderByRelationAggregateInput
-  _relevance?: Prisma.StatusOrderByRelevanceInput
 }
 
 export type StatusWhereUniqueInput = Prisma.AtLeast<{
@@ -268,12 +267,6 @@ export type StatusUncheckedUpdateManyInput = {
 export type StatusScalarRelationFilter = {
   is?: Prisma.StatusWhereInput
   isNot?: Prisma.StatusWhereInput
-}
-
-export type StatusOrderByRelevanceInput = {
-  fields: Prisma.StatusOrderByRelevanceFieldEnum | Prisma.StatusOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type StatusCountOrderByAggregateInput = {
@@ -385,7 +378,15 @@ export type StatusSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   _count?: boolean | Prisma.StatusCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["status"]>
 
+export type StatusSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  statusId?: boolean
+  name?: boolean
+}, ExtArgs["result"]["status"]>
 
+export type StatusSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  statusId?: boolean
+  name?: boolean
+}, ExtArgs["result"]["status"]>
 
 export type StatusSelectScalar = {
   statusId?: boolean
@@ -397,6 +398,8 @@ export type StatusInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   repairs?: boolean | Prisma.Status$repairsArgs<ExtArgs>
   _count?: boolean | Prisma.StatusCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type StatusIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type StatusIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $StatusPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Status"
@@ -524,6 +527,30 @@ export interface StatusDelegate<ExtArgs extends runtime.Types.Extensions.Interna
   createMany<T extends StatusCreateManyArgs>(args?: Prisma.SelectSubset<T, StatusCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Statuses and returns the data saved in the database.
+   * @param {StatusCreateManyAndReturnArgs} args - Arguments to create many Statuses.
+   * @example
+   * // Create many Statuses
+   * const status = await prisma.status.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Statuses and only return the `statusId`
+   * const statusWithStatusIdOnly = await prisma.status.createManyAndReturn({
+   *   select: { statusId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends StatusCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, StatusCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StatusPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Status.
    * @param {StatusDeleteArgs} args - Arguments to delete one Status.
    * @example
@@ -586,6 +613,36 @@ export interface StatusDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * 
    */
   updateMany<T extends StatusUpdateManyArgs>(args: Prisma.SelectSubset<T, StatusUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Statuses and returns the data updated in the database.
+   * @param {StatusUpdateManyAndReturnArgs} args - Arguments to update many Statuses.
+   * @example
+   * // Update many Statuses
+   * const status = await prisma.status.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Statuses and only return the `statusId`
+   * const statusWithStatusIdOnly = await prisma.status.updateManyAndReturn({
+   *   select: { statusId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends StatusUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, StatusUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StatusPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Status.
@@ -1016,6 +1073,25 @@ export type StatusCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Status createManyAndReturn
+ */
+export type StatusCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Status
+   */
+  select?: Prisma.StatusSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Status
+   */
+  omit?: Prisma.StatusOmit<ExtArgs> | null
+  /**
+   * The data used to create many Statuses.
+   */
+  data: Prisma.StatusCreateManyInput | Prisma.StatusCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * Status update
  */
 export type StatusUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1045,6 +1121,32 @@ export type StatusUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
  * Status updateMany
  */
 export type StatusUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update Statuses.
+   */
+  data: Prisma.XOR<Prisma.StatusUpdateManyMutationInput, Prisma.StatusUncheckedUpdateManyInput>
+  /**
+   * Filter which Statuses to update
+   */
+  where?: Prisma.StatusWhereInput
+  /**
+   * Limit how many Statuses to update.
+   */
+  limit?: number
+}
+
+/**
+ * Status updateManyAndReturn
+ */
+export type StatusUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Status
+   */
+  select?: Prisma.StatusSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Status
+   */
+  omit?: Prisma.StatusOmit<ExtArgs> | null
   /**
    * The data used to update Statuses.
    */
