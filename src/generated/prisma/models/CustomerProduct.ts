@@ -240,7 +240,6 @@ export type CustomerProductOrderByWithRelationInput = {
   product?: Prisma.ProductOrderByWithRelationInput
   shop?: Prisma.ShopOrderByWithRelationInput
   repairs?: Prisma.RepairOrderByRelationAggregateInput
-  _relevance?: Prisma.CustomerProductOrderByRelevanceInput
 }
 
 export type CustomerProductWhereUniqueInput = Prisma.AtLeast<{
@@ -353,12 +352,6 @@ export type CustomerProductOrderByRelationAggregateInput = {
 export type CustomerProductScalarRelationFilter = {
   is?: Prisma.CustomerProductWhereInput
   isNot?: Prisma.CustomerProductWhereInput
-}
-
-export type CustomerProductOrderByRelevanceInput = {
-  fields: Prisma.CustomerProductOrderByRelevanceFieldEnum | Prisma.CustomerProductOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type CustomerProductProductIdCustomerIdCompoundUniqueInput = {
@@ -861,7 +854,27 @@ export type CustomerProductSelect<ExtArgs extends runtime.Types.Extensions.Inter
   _count?: boolean | Prisma.CustomerProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customerProduct"]>
 
+export type CustomerProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  productId?: boolean
+  customerId?: boolean
+  shopId?: boolean
+  serialNumber?: boolean
+  name?: boolean
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["customerProduct"]>
 
+export type CustomerProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  productId?: boolean
+  customerId?: boolean
+  shopId?: boolean
+  serialNumber?: boolean
+  name?: boolean
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["customerProduct"]>
 
 export type CustomerProductSelectScalar = {
   productId?: boolean
@@ -878,6 +891,16 @@ export type CustomerProductInclude<ExtArgs extends runtime.Types.Extensions.Inte
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
   repairs?: boolean | Prisma.CustomerProduct$repairsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerProductCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type CustomerProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
+}
+export type CustomerProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
 }
 
 export type $CustomerProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1012,6 +1035,30 @@ export interface CustomerProductDelegate<ExtArgs extends runtime.Types.Extension
   createMany<T extends CustomerProductCreateManyArgs>(args?: Prisma.SelectSubset<T, CustomerProductCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many CustomerProducts and returns the data saved in the database.
+   * @param {CustomerProductCreateManyAndReturnArgs} args - Arguments to create many CustomerProducts.
+   * @example
+   * // Create many CustomerProducts
+   * const customerProduct = await prisma.customerProduct.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many CustomerProducts and only return the `productId`
+   * const customerProductWithProductIdOnly = await prisma.customerProduct.createManyAndReturn({
+   *   select: { productId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends CustomerProductCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CustomerProductCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerProductPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a CustomerProduct.
    * @param {CustomerProductDeleteArgs} args - Arguments to delete one CustomerProduct.
    * @example
@@ -1074,6 +1121,36 @@ export interface CustomerProductDelegate<ExtArgs extends runtime.Types.Extension
    * 
    */
   updateMany<T extends CustomerProductUpdateManyArgs>(args: Prisma.SelectSubset<T, CustomerProductUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more CustomerProducts and returns the data updated in the database.
+   * @param {CustomerProductUpdateManyAndReturnArgs} args - Arguments to update many CustomerProducts.
+   * @example
+   * // Update many CustomerProducts
+   * const customerProduct = await prisma.customerProduct.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more CustomerProducts and only return the `productId`
+   * const customerProductWithProductIdOnly = await prisma.customerProduct.updateManyAndReturn({
+   *   select: { productId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends CustomerProductUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CustomerProductUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerProductPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CustomerProduct.
@@ -1510,6 +1587,29 @@ export type CustomerProductCreateManyArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
+ * CustomerProduct createManyAndReturn
+ */
+export type CustomerProductCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerProduct
+   */
+  select?: Prisma.CustomerProductSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerProduct
+   */
+  omit?: Prisma.CustomerProductOmit<ExtArgs> | null
+  /**
+   * The data used to create many CustomerProducts.
+   */
+  data: Prisma.CustomerProductCreateManyInput | Prisma.CustomerProductCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerProductIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * CustomerProduct update
  */
 export type CustomerProductUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1551,6 +1651,36 @@ export type CustomerProductUpdateManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many CustomerProducts to update.
    */
   limit?: number
+}
+
+/**
+ * CustomerProduct updateManyAndReturn
+ */
+export type CustomerProductUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerProduct
+   */
+  select?: Prisma.CustomerProductSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerProduct
+   */
+  omit?: Prisma.CustomerProductOmit<ExtArgs> | null
+  /**
+   * The data used to update CustomerProducts.
+   */
+  data: Prisma.XOR<Prisma.CustomerProductUpdateManyMutationInput, Prisma.CustomerProductUncheckedUpdateManyInput>
+  /**
+   * Filter which CustomerProducts to update
+   */
+  where?: Prisma.CustomerProductWhereInput
+  /**
+   * Limit how many CustomerProducts to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerProductIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -210,7 +210,6 @@ export type PieceOrderByWithRelationInput = {
   details?: Prisma.SortOrderInput | Prisma.SortOrder
   repairParts?: Prisma.RepairPartOrderByRelationAggregateInput
   warehouses?: Prisma.WarehouseOrderByRelationAggregateInput
-  _relevance?: Prisma.PieceOrderByRelevanceInput
 }
 
 export type PieceWhereUniqueInput = Prisma.AtLeast<{
@@ -289,12 +288,6 @@ export type PieceUncheckedUpdateManyInput = {
   pieceId?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type PieceOrderByRelevanceInput = {
-  fields: Prisma.PieceOrderByRelevanceFieldEnum | Prisma.PieceOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type PieceCountOrderByAggregateInput = {
@@ -489,7 +482,17 @@ export type PieceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   _count?: boolean | Prisma.PieceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["piece"]>
 
+export type PieceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  pieceId?: boolean
+  name?: boolean
+  details?: boolean
+}, ExtArgs["result"]["piece"]>
 
+export type PieceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  pieceId?: boolean
+  name?: boolean
+  details?: boolean
+}, ExtArgs["result"]["piece"]>
 
 export type PieceSelectScalar = {
   pieceId?: boolean
@@ -503,6 +506,8 @@ export type PieceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   warehouses?: boolean | Prisma.Piece$warehousesArgs<ExtArgs>
   _count?: boolean | Prisma.PieceCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type PieceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type PieceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $PiecePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Piece"
@@ -632,6 +637,30 @@ export interface PieceDelegate<ExtArgs extends runtime.Types.Extensions.Internal
   createMany<T extends PieceCreateManyArgs>(args?: Prisma.SelectSubset<T, PieceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Pieces and returns the data saved in the database.
+   * @param {PieceCreateManyAndReturnArgs} args - Arguments to create many Pieces.
+   * @example
+   * // Create many Pieces
+   * const piece = await prisma.piece.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Pieces and only return the `pieceId`
+   * const pieceWithPieceIdOnly = await prisma.piece.createManyAndReturn({
+   *   select: { pieceId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends PieceCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PieceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PiecePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Piece.
    * @param {PieceDeleteArgs} args - Arguments to delete one Piece.
    * @example
@@ -694,6 +723,36 @@ export interface PieceDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * 
    */
   updateMany<T extends PieceUpdateManyArgs>(args: Prisma.SelectSubset<T, PieceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Pieces and returns the data updated in the database.
+   * @param {PieceUpdateManyAndReturnArgs} args - Arguments to update many Pieces.
+   * @example
+   * // Update many Pieces
+   * const piece = await prisma.piece.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Pieces and only return the `pieceId`
+   * const pieceWithPieceIdOnly = await prisma.piece.updateManyAndReturn({
+   *   select: { pieceId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends PieceUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PieceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PiecePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Piece.
@@ -1126,6 +1185,25 @@ export type PieceCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Piece createManyAndReturn
+ */
+export type PieceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Piece
+   */
+  select?: Prisma.PieceSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Piece
+   */
+  omit?: Prisma.PieceOmit<ExtArgs> | null
+  /**
+   * The data used to create many Pieces.
+   */
+  data: Prisma.PieceCreateManyInput | Prisma.PieceCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * Piece update
  */
 export type PieceUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1155,6 +1233,32 @@ export type PieceUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
  * Piece updateMany
  */
 export type PieceUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update Pieces.
+   */
+  data: Prisma.XOR<Prisma.PieceUpdateManyMutationInput, Prisma.PieceUncheckedUpdateManyInput>
+  /**
+   * Filter which Pieces to update
+   */
+  where?: Prisma.PieceWhereInput
+  /**
+   * Limit how many Pieces to update.
+   */
+  limit?: number
+}
+
+/**
+ * Piece updateManyAndReturn
+ */
+export type PieceUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Piece
+   */
+  select?: Prisma.PieceSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Piece
+   */
+  omit?: Prisma.PieceOmit<ExtArgs> | null
   /**
    * The data used to update Pieces.
    */

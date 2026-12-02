@@ -511,7 +511,19 @@ export type UserRolesSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userRoles"]>
 
+export type UserRolesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  userId?: boolean
+  roleId?: boolean
+  role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["userRoles"]>
 
+export type UserRolesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  userId?: boolean
+  roleId?: boolean
+  role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["userRoles"]>
 
 export type UserRolesSelectScalar = {
   userId?: boolean
@@ -520,6 +532,14 @@ export type UserRolesSelectScalar = {
 
 export type UserRolesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "roleId", ExtArgs["result"]["userRoles"]>
 export type UserRolesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type UserRolesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type UserRolesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -651,6 +671,30 @@ export interface UserRolesDelegate<ExtArgs extends runtime.Types.Extensions.Inte
   createMany<T extends UserRolesCreateManyArgs>(args?: Prisma.SelectSubset<T, UserRolesCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many UserRoles and returns the data saved in the database.
+   * @param {UserRolesCreateManyAndReturnArgs} args - Arguments to create many UserRoles.
+   * @example
+   * // Create many UserRoles
+   * const userRoles = await prisma.userRoles.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many UserRoles and only return the `userId`
+   * const userRolesWithUserIdOnly = await prisma.userRoles.createManyAndReturn({
+   *   select: { userId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends UserRolesCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, UserRolesCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolesPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a UserRoles.
    * @param {UserRolesDeleteArgs} args - Arguments to delete one UserRoles.
    * @example
@@ -713,6 +757,36 @@ export interface UserRolesDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    * 
    */
   updateMany<T extends UserRolesUpdateManyArgs>(args: Prisma.SelectSubset<T, UserRolesUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more UserRoles and returns the data updated in the database.
+   * @param {UserRolesUpdateManyAndReturnArgs} args - Arguments to update many UserRoles.
+   * @example
+   * // Update many UserRoles
+   * const userRoles = await prisma.userRoles.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more UserRoles and only return the `userId`
+   * const userRolesWithUserIdOnly = await prisma.userRoles.updateManyAndReturn({
+   *   select: { userId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends UserRolesUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, UserRolesUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolesPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one UserRoles.
@@ -1144,6 +1218,29 @@ export type UserRolesCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * UserRoles createManyAndReturn
+ */
+export type UserRolesCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserRoles
+   */
+  select?: Prisma.UserRolesSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserRoles
+   */
+  omit?: Prisma.UserRolesOmit<ExtArgs> | null
+  /**
+   * The data used to create many UserRoles.
+   */
+  data: Prisma.UserRolesCreateManyInput | Prisma.UserRolesCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserRolesIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * UserRoles update
  */
 export type UserRolesUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1185,6 +1282,36 @@ export type UserRolesUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many UserRoles to update.
    */
   limit?: number
+}
+
+/**
+ * UserRoles updateManyAndReturn
+ */
+export type UserRolesUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserRoles
+   */
+  select?: Prisma.UserRolesSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserRoles
+   */
+  omit?: Prisma.UserRolesOmit<ExtArgs> | null
+  /**
+   * The data used to update UserRoles.
+   */
+  data: Prisma.XOR<Prisma.UserRolesUpdateManyMutationInput, Prisma.UserRolesUncheckedUpdateManyInput>
+  /**
+   * Filter which UserRoles to update
+   */
+  where?: Prisma.UserRolesWhereInput
+  /**
+   * Limit how many UserRoles to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserRolesIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

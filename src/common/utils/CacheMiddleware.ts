@@ -5,6 +5,7 @@ export const cacheMiddleware = (namespace:string,duration:number = 900) =>{
     
     return async (req:Request,res:Response,next:NextFunction) =>{
         if(!cacheStorage.isReady){
+            console.log('Error');
             return next();
         };
         const method = req.method;

@@ -258,7 +258,6 @@ export type ShopOrderByWithRelationInput = {
   repairs?: Prisma.RepairOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   warehouses?: Prisma.WarehouseOrderByRelationAggregateInput
-  _relevance?: Prisma.ShopOrderByRelevanceInput
 }
 
 export type ShopWhereUniqueInput = Prisma.AtLeast<{
@@ -397,12 +396,6 @@ export type ShopUncheckedUpdateManyInput = {
 export type ShopScalarRelationFilter = {
   is?: Prisma.ShopWhereInput
   isNot?: Prisma.ShopWhereInput
-}
-
-export type ShopOrderByRelevanceInput = {
-  fields: Prisma.ShopOrderByRelevanceFieldEnum | Prisma.ShopOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type ShopCountOrderByAggregateInput = {
@@ -1112,7 +1105,27 @@ export type ShopSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   _count?: boolean | Prisma.ShopCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shop"]>
 
+export type ShopSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  shopId?: boolean
+  name?: boolean
+  address?: boolean
+  phoneNumber?: boolean
+  email?: boolean
+  photoUrl?: boolean
+  ownerId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["shop"]>
 
+export type ShopSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  shopId?: boolean
+  name?: boolean
+  address?: boolean
+  phoneNumber?: boolean
+  email?: boolean
+  photoUrl?: boolean
+  ownerId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["shop"]>
 
 export type ShopSelectScalar = {
   shopId?: boolean
@@ -1133,6 +1146,12 @@ export type ShopInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   warehouses?: boolean | Prisma.Shop$warehousesArgs<ExtArgs>
   _count?: boolean | Prisma.ShopCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type ShopIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type ShopIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $ShopPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1271,6 +1290,30 @@ export interface ShopDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
   createMany<T extends ShopCreateManyArgs>(args?: Prisma.SelectSubset<T, ShopCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Shops and returns the data saved in the database.
+   * @param {ShopCreateManyAndReturnArgs} args - Arguments to create many Shops.
+   * @example
+   * // Create many Shops
+   * const shop = await prisma.shop.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Shops and only return the `shopId`
+   * const shopWithShopIdOnly = await prisma.shop.createManyAndReturn({
+   *   select: { shopId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends ShopCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ShopCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShopPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Shop.
    * @param {ShopDeleteArgs} args - Arguments to delete one Shop.
    * @example
@@ -1333,6 +1376,36 @@ export interface ShopDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * 
    */
   updateMany<T extends ShopUpdateManyArgs>(args: Prisma.SelectSubset<T, ShopUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Shops and returns the data updated in the database.
+   * @param {ShopUpdateManyAndReturnArgs} args - Arguments to update many Shops.
+   * @example
+   * // Update many Shops
+   * const shop = await prisma.shop.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Shops and only return the `shopId`
+   * const shopWithShopIdOnly = await prisma.shop.updateManyAndReturn({
+   *   select: { shopId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends ShopUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ShopUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShopPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Shop.
@@ -1773,6 +1846,29 @@ export type ShopCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * Shop createManyAndReturn
+ */
+export type ShopCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Shop
+   */
+  select?: Prisma.ShopSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Shop
+   */
+  omit?: Prisma.ShopOmit<ExtArgs> | null
+  /**
+   * The data used to create many Shops.
+   */
+  data: Prisma.ShopCreateManyInput | Prisma.ShopCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShopIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * Shop update
  */
 export type ShopUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1814,6 +1910,36 @@ export type ShopUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Shops to update.
    */
   limit?: number
+}
+
+/**
+ * Shop updateManyAndReturn
+ */
+export type ShopUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Shop
+   */
+  select?: Prisma.ShopSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Shop
+   */
+  omit?: Prisma.ShopOmit<ExtArgs> | null
+  /**
+   * The data used to update Shops.
+   */
+  data: Prisma.XOR<Prisma.ShopUpdateManyMutationInput, Prisma.ShopUncheckedUpdateManyInput>
+  /**
+   * Filter which Shops to update
+   */
+  where?: Prisma.ShopWhereInput
+  /**
+   * Limit how many Shops to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShopIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

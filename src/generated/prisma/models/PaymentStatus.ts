@@ -199,7 +199,6 @@ export type PaymentStatusOrderByWithRelationInput = {
   paymentStatusId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   payment?: Prisma.PaymentOrderByRelationAggregateInput
-  _relevance?: Prisma.PaymentStatusOrderByRelevanceInput
 }
 
 export type PaymentStatusWhereUniqueInput = Prisma.AtLeast<{
@@ -268,12 +267,6 @@ export type PaymentStatusUncheckedUpdateManyInput = {
 export type PaymentStatusScalarRelationFilter = {
   is?: Prisma.PaymentStatusWhereInput
   isNot?: Prisma.PaymentStatusWhereInput
-}
-
-export type PaymentStatusOrderByRelevanceInput = {
-  fields: Prisma.PaymentStatusOrderByRelevanceFieldEnum | Prisma.PaymentStatusOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type PaymentStatusCountOrderByAggregateInput = {
@@ -385,7 +378,15 @@ export type PaymentStatusSelect<ExtArgs extends runtime.Types.Extensions.Interna
   _count?: boolean | Prisma.PaymentStatusCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["paymentStatus"]>
 
+export type PaymentStatusSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  paymentStatusId?: boolean
+  name?: boolean
+}, ExtArgs["result"]["paymentStatus"]>
 
+export type PaymentStatusSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  paymentStatusId?: boolean
+  name?: boolean
+}, ExtArgs["result"]["paymentStatus"]>
 
 export type PaymentStatusSelectScalar = {
   paymentStatusId?: boolean
@@ -397,6 +398,8 @@ export type PaymentStatusInclude<ExtArgs extends runtime.Types.Extensions.Intern
   payment?: boolean | Prisma.PaymentStatus$paymentArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentStatusCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type PaymentStatusIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type PaymentStatusIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $PaymentStatusPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PaymentStatus"
@@ -524,6 +527,30 @@ export interface PaymentStatusDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends PaymentStatusCreateManyArgs>(args?: Prisma.SelectSubset<T, PaymentStatusCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many PaymentStatuses and returns the data saved in the database.
+   * @param {PaymentStatusCreateManyAndReturnArgs} args - Arguments to create many PaymentStatuses.
+   * @example
+   * // Create many PaymentStatuses
+   * const paymentStatus = await prisma.paymentStatus.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many PaymentStatuses and only return the `paymentStatusId`
+   * const paymentStatusWithPaymentStatusIdOnly = await prisma.paymentStatus.createManyAndReturn({
+   *   select: { paymentStatusId: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends PaymentStatusCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PaymentStatusCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentStatusPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a PaymentStatus.
    * @param {PaymentStatusDeleteArgs} args - Arguments to delete one PaymentStatus.
    * @example
@@ -586,6 +613,36 @@ export interface PaymentStatusDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends PaymentStatusUpdateManyArgs>(args: Prisma.SelectSubset<T, PaymentStatusUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more PaymentStatuses and returns the data updated in the database.
+   * @param {PaymentStatusUpdateManyAndReturnArgs} args - Arguments to update many PaymentStatuses.
+   * @example
+   * // Update many PaymentStatuses
+   * const paymentStatus = await prisma.paymentStatus.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more PaymentStatuses and only return the `paymentStatusId`
+   * const paymentStatusWithPaymentStatusIdOnly = await prisma.paymentStatus.updateManyAndReturn({
+   *   select: { paymentStatusId: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends PaymentStatusUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PaymentStatusUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentStatusPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PaymentStatus.
@@ -1016,6 +1073,25 @@ export type PaymentStatusCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * PaymentStatus createManyAndReturn
+ */
+export type PaymentStatusCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentStatus
+   */
+  select?: Prisma.PaymentStatusSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentStatus
+   */
+  omit?: Prisma.PaymentStatusOmit<ExtArgs> | null
+  /**
+   * The data used to create many PaymentStatuses.
+   */
+  data: Prisma.PaymentStatusCreateManyInput | Prisma.PaymentStatusCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * PaymentStatus update
  */
 export type PaymentStatusUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1045,6 +1121,32 @@ export type PaymentStatusUpdateArgs<ExtArgs extends runtime.Types.Extensions.Int
  * PaymentStatus updateMany
  */
 export type PaymentStatusUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update PaymentStatuses.
+   */
+  data: Prisma.XOR<Prisma.PaymentStatusUpdateManyMutationInput, Prisma.PaymentStatusUncheckedUpdateManyInput>
+  /**
+   * Filter which PaymentStatuses to update
+   */
+  where?: Prisma.PaymentStatusWhereInput
+  /**
+   * Limit how many PaymentStatuses to update.
+   */
+  limit?: number
+}
+
+/**
+ * PaymentStatus updateManyAndReturn
+ */
+export type PaymentStatusUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentStatus
+   */
+  select?: Prisma.PaymentStatusSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentStatus
+   */
+  omit?: Prisma.PaymentStatusOmit<ExtArgs> | null
   /**
    * The data used to update PaymentStatuses.
    */

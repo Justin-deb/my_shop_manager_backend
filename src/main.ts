@@ -1,3 +1,5 @@
+import "dotenv/config";
+
 import logger from 'jet-logger';
 
 import EnvVars from "./common/constants/env.js";
