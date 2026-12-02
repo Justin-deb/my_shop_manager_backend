@@ -3829,15 +3829,12 @@ snapshots:
     dependencies:
       '@types/node': 26.1.1
 
-<<<<<<< HEAD
-=======
   '@types/ms@2.1.0': {}
 
   '@types/node@24.13.3':
     dependencies:
       undici-types: 7.18.2
 
->>>>>>> f23b706bf275d3cf6865eece9748aa3d25823cc4
   '@types/node@26.1.1':
     dependencies:
       undici-types: 8.3.0
