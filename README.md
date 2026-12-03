@@ -60,7 +60,7 @@ This project is useful for learning and building a backend around a realistic sh
 - Node.js + TypeScript
 - Express 5
 - Prisma ORM
-- MySQL / MariaDB-compatible database
+- PostgreSQL with Supabase
 - Redis for sessions and cache
 - JWT for authentication
 - Zod for schema validation
@@ -72,7 +72,7 @@ Before you run the app, make sure you have:
 
 - Node.js 16 or newer
 - npm
-- a running MySQL-compatible database
+- a running PostgreSQL-compatible database
 - a running Redis instance
 - access to the required database credentials and JWT secret values
 
@@ -107,7 +107,7 @@ SECRET_KEY=replace-with-a-long-random-secret
 
 ### 3) Start required infrastructure
 
-Make sure MySQL and Redis are running before starting the API.
+Make sure PostgreSQL and Redis are running before starting the API.
 
 ### 4) Run the app in development mode
 
