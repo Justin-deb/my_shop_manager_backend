@@ -29,7 +29,7 @@ export const loginUser = async (req:Request,res:Response,next:NextFunction) =>{
         return res
         .cookie('refreshToken',tokens.refreshToken,{httpOnly:true,sameSite:'strict'})
         .header('authorization',tokens.sessionToken)
-        .status(200);
+        .status(200).send();
     } catch (error) {
         next(error);
     }
@@ -42,7 +42,7 @@ export const refreshSessionToken = async (req:Request,res:Response,next:NextFunc
     try {
         const sessionToken = await userAuthService.refreshSessionToken(userId,refreshToken);
 
-        return res.header('authorization',sessionToken).status(200);
+        return res.cookie('refreshToken',refreshToken,{httpOnly:true,sameSite:'strict'}).header('authorization',sessionToken).status(200).send();
     } catch (error) {
         next(error);
     }
