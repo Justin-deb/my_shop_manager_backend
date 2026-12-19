@@ -18,12 +18,14 @@ export const registerUser = async (dto:CreateUserDto) =>{
     return await createTokens(user!.userId);
 }
 
-export const loginUser = async (userId:number,password:string) =>{
-    if(!(await comparePassword(userId,password))){
+export const loginUser = async (email:string,password:string) =>{
+    if(!(await comparePassword(email,password))){
         throw new UnauthroizeError('Invalid credentials');
     }
 
-    return createTokens(userId);
+    const user = (await userService.findByEmail(email));
+    
+    return createTokens(user!.userId);
 }
 
 export const refreshSessionToken = async (userId:number,refreshToken:string) =>{
