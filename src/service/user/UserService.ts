@@ -31,9 +31,9 @@ export const findByEmail = (email:string) =>{
     }
 }
 
-export const comparePassword = async (userId:number,password:string) =>{
+export const comparePassword = async (email:string,password:string) =>{
     try {
-        const passwordHash = await userRepository.findPasswordById(userId);
+        const passwordHash = await userRepository.findPasswordByEmail(email);
 
         return await bcrypt.compare(password,passwordHash);
     } catch (error) {

@@ -20,11 +20,11 @@ export const registerUser = async (req:Request,res:Response,next:NextFunction) =
 }
 
 export const loginUser = async (req:Request,res:Response,next:NextFunction) =>{
-    const userId = getParamNumber(req,'userId');
+    const email = getQueryString(res,'email');
     const password = getQueryString(res,'password');
 
     try {
-        const tokens = await userAuthService.loginUser(userId,password);
+        const tokens = await userAuthService.loginUser(email,password);
         
         return res
         .cookie('refreshToken',tokens.refreshToken,{httpOnly:true,sameSite:'strict'})

@@ -20,6 +20,17 @@ export const findById = (userId:number) =>{
     });
 }
 
+export const findPasswordByEmail = async (email:string) =>{
+    const user = await prisma.user.findUniqueOrThrow({
+        where:{
+            email
+        },
+        // include
+    });
+
+    return user.passwordHash;
+}
+
 export const findPasswordById = async (userId:number) =>{
     const user = await prisma.user.findUniqueOrThrow({
         where:{
