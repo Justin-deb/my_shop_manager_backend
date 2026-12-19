@@ -1,6 +1,7 @@
 import { NotFoundError } from '../../../exceptions/NotFoundError.js';
 import { UnauthroizeError } from '../../../exceptions/UnauthroizeError.js';
 import { sessionStorage } from '../../../redis/RedisClients.js';
+import * as userService from '../../../service/user/UserService.js';
 import * as userRolesService from '../../user/UserRolesService.js';
 import jwt from 'jsonwebtoken';
 import { comparePassword } from '../../user/UserService.js';
@@ -17,18 +18,20 @@ export const registerAdmin = async (userId:number) =>{
     await userRolesService.create(userId,ADMIN_ROLE_ID);
 }
 
-export const loginAdmin = async (userId:number,password:string) =>{
-    if(!(await comparePassword(userId,password))){
+export const loginAdmin = async (email:string,password:string) =>{
+    if(!(await comparePassword(email,password))){
         throw new UnauthroizeError('Invalid credentials');
     }
 
-    const isAdmin = await userRolesService.userHasRole(userId,ADMIN_ROLE_ID);
+    const user = await userService.findByEmail(email);
+
+    const isAdmin = await userRolesService.userHasRole(user!.userId,ADMIN_ROLE_ID);
 
     if(!isAdmin){
         throw new UnauthroizeError('Not system administrator');
     }
 
-    return createTokens(userId);
+    return createTokens(user!.userId);
 }
 
 export const refreshSessionToken = async (userId:number,refreshToken:string) =>{
