@@ -15,11 +15,11 @@ export const registerAdmin = async (req:Request,res:Response,next:NextFunction) 
 }
 
 export const loginAdmin = async (req:Request,res:Response,next:NextFunction) =>{
-    const userId = getParamNumber(req,'userId');
+    const email = getQueryString(res,'email');
     const password = getQueryString(res,'password');
 
     try {
-        const tokens = await adminAuthService.loginAdmin(userId,password);
+        const tokens = await adminAuthService.loginAdmin(email,password);
             
         return res
         .cookie('refreshToken',tokens.refreshToken,{httpOnly:true,sameSite:'strict'})
