@@ -53,7 +53,7 @@ export const findById = async (req:Request,res:Response,next:NextFunction) =>{
 }
 
 export const create = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         const assignment = await assignmentService.create(dto);
 
@@ -68,7 +68,7 @@ export const create = async (req:Request,res:Response,next:NextFunction) =>{
 export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const shopId = getParamNumber(req,'shopId');
     const assignmentId = getParamNumber(req,'assignmentId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await assignmentService.update(shopId,assignmentId,dto);
 

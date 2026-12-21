@@ -1,6 +1,6 @@
 import { Request,Response,NextFunction } from "express";
 import * as adminAuthService from '../../../service/security/admin/AdminAuthService.js';
-import { getParamNumber, getQueryString } from "../../../common/utils/ParameterExtraction.js";
+import { getParamNumber } from "../../../common/utils/ParameterExtraction.js";
 
 export const registerAdmin = async (req:Request,res:Response,next:NextFunction) =>{
     const userId = getParamNumber(req,'userId');
@@ -15,8 +15,7 @@ export const registerAdmin = async (req:Request,res:Response,next:NextFunction) 
 }
 
 export const loginAdmin = async (req:Request,res:Response,next:NextFunction) =>{
-    const email = getQueryString(res,'email');
-    const password = getQueryString(res,'password');
+    const {email,password} = req.body;
 
     try {
         const tokens = await adminAuthService.loginAdmin(email,password);

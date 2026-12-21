@@ -1,11 +1,11 @@
 import { Request,Response,NextFunction } from "express";
 import * as userAuthService from '../../../service/security/user/UserAuthService.js';
-import { getParamNumber, getQueryString } from "../../../common/utils/ParameterExtraction.js";
+import { getParamNumber } from "../../../common/utils/ParameterExtraction.js";
 
 // userAuthService.
 
 export const registerUser = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     
     try {
         const tokens = await userAuthService.registerUser(dto);
@@ -20,8 +20,7 @@ export const registerUser = async (req:Request,res:Response,next:NextFunction) =
 }
 
 export const loginUser = async (req:Request,res:Response,next:NextFunction) =>{
-    const email = getQueryString(res,'email');
-    const password = getQueryString(res,'password');
+    const {email,password} = req.body;
 
     try {
         const tokens = await userAuthService.loginUser(email,password);

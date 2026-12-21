@@ -34,7 +34,7 @@ export const findByName = async (req:Request,res:Response,next:NextFunction) =>{
 }
 
 export const create = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         const role = await roleService.create(dto);
         return controllerResponse(res,HttpStatusCodes.CREATED,{
@@ -47,7 +47,7 @@ export const create = async (req:Request,res:Response,next:NextFunction) =>{
 
 export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const roleId = getParamNumber(req,'roleId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await roleService.update(roleId,dto);
         return controllerResponse(res,HttpStatusCodes.OK,'Updated successfully');

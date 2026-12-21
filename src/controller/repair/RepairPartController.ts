@@ -28,7 +28,7 @@ export const findById = async (req:Request,res:Response,next:NextFunction) =>{
 }
 
 export const create = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         const repairPart = await repairPartService.create(dto);
         return controllerResponse(res,HttpStatusCodes.CREATED,{
@@ -44,7 +44,7 @@ export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const shopId = getParamNumber(req,'shopId');
     const repairId = getParamNumber(req,'repairId');
     const pieceId = getParamNumber(req,'pieceId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await repairPartService.update(shopId,repairId,pieceId,dto);
         return controllerResponse(res,HttpStatusCodes.OK,'Updated successfully');

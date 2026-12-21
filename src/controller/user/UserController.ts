@@ -35,7 +35,7 @@ export const findByEmail = async (req:Request,res:Response,next:NextFunction) =>
 
 export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const userId = getParamNumber(req,'userId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await userService.update(userId,dto);
         return controllerResponse(res,HttpStatusCodes.OK,'Updated successfully');

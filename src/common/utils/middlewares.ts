@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import cors from 'cors';
 import EnvVars, { NodeEnvs } from "../constants/env.js";
 import { AppError } from "../../exceptions/AppError.js";
 
@@ -20,3 +21,16 @@ export const errorHandler = (err:unknown,_req:Request,res:Response,_next:NextFun
     
     res.status(statusCode).json(bodyResponse);
 }
+
+const allowedOrigins = new Set([
+  'http://localhost:3000', //frontend
+]);
+
+export const corsMiddleware =  cors({
+    origin: (origin, callback) => {
+      callback(null, !origin || allowedOrigins.has(origin));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  });

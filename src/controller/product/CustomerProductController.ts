@@ -37,7 +37,7 @@ export const findByProductId = async (req:Request,res:Response,next:NextFunction
 }
 
 export const create = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         const customerProduct = await customerProductService.create(dto);
         return controllerResponse(res,HttpStatusCodes.CREATED,{
@@ -53,7 +53,7 @@ export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const shopId = getParamNumber(req,'shopId');
     const customerId = getParamNumber(req,'customerId');
     const productId = getParamNumber(req,'productId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await customerProductService.update(shopId,customerId,productId,dto);
         return controllerResponse(res,HttpStatusCodes.OK,'Updated successfully');

@@ -26,7 +26,7 @@ export const findByPieceId = async (req:Request,res:Response,next:NextFunction) 
 }
 
 export const create = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         const warehouse = await warehouseService.create(dto);
         return controllerResponse(res,HttpStatusCodes.CREATED,{
@@ -40,7 +40,7 @@ export const create = async (req:Request,res:Response,next:NextFunction) =>{
 export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const shopId = getParamNumber(req,'shopId');
     const pieceId = getParamNumber(req,'pieceId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await warehouseService.update(shopId,pieceId,dto);
         return controllerResponse(res,HttpStatusCodes.OK,'Updated successfully');

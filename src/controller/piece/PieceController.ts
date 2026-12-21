@@ -34,7 +34,7 @@ export const findByName = async (req:Request,res:Response,next:NextFunction) =>{
 }
 
 export const create = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         const piece = await pieceService.create(dto);
         return controllerResponse(res,HttpStatusCodes.CREATED,{
@@ -47,7 +47,7 @@ export const create = async (req:Request,res:Response,next:NextFunction) =>{
 
 export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const pieceId = getParamNumber(req,'pieceId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await pieceService.update(pieceId,dto);
         return controllerResponse(res,HttpStatusCodes.OK,'Updated successfully');

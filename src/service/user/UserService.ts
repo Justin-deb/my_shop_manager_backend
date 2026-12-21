@@ -56,7 +56,7 @@ export const create = async (dto:CreateUserDto) =>{
     }
 
     try {
-        return userRepository.create(newUser);
+        return await userRepository.create(newUser);
     } catch (error) {
         mapPrismaError(error,'User');
     }

@@ -40,7 +40,7 @@ export const findByReference = async (req:Request,res:Response,next:NextFunction
 }
 
 export const create = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         const payment = await paymentService.create(dto);
         return controllerResponse(res,HttpStatusCodes.CREATED,{
@@ -55,7 +55,7 @@ export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const shopId = getParamNumber(req,'shopId');
     const invoiceId = getParamNumber(req,'invoiceId');
     const paymentId = getParamNumber(req,'paymentId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await paymentService.update(shopId,invoiceId,paymentId,dto);
         return controllerResponse(res,HttpStatusCodes.OK,'Updated successfully');

@@ -42,7 +42,7 @@ export const findByFullName = async (req:Request,res:Response,next:NextFunction)
 }
 
 export const create = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         const customer = await customerService.create(dto);
         return controllerResponse(res,HttpStatusCodes.CREATED,{
@@ -56,7 +56,7 @@ export const create = async (req:Request,res:Response,next:NextFunction) =>{
 export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const shopId = getParamNumber(req,'shopId');
     const customerId = getParamNumber(req,'customerId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await customerService.update(shopId,customerId,dto);
         return controllerResponse(res,HttpStatusCodes.OK,'Updated successfully');

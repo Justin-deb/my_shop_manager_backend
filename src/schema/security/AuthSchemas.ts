@@ -10,11 +10,11 @@ export const registerAdminSchema = z.object({
 });
 
 export const loginSchema = z.object({
-    body:z.object({}).optional,
-    query:z.object({
+    body:z.object({
         email:z.email(),
         password:z.string()
     }),
+    query:z.object({}),
     params:z.object({}),
 });
 

@@ -28,7 +28,7 @@ export const findAllByRepairId = async (req:Request,res:Response,next:NextFuncti
 }
 
 export const create = async (req:Request,res:Response,next:NextFunction) =>{
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         const labor = await laborService.create(dto);
         return controllerResponse(res,HttpStatusCodes.CREATED,{
@@ -43,7 +43,7 @@ export const update = async (req:Request,res:Response,next:NextFunction) =>{
     const shopId = getParamNumber(req,'shopId');
     const repairId = getParamNumber(req,'repairId');
     const laborId = getParamNumber(req,'laborId');
-    const {dto} = req.body;
+    const dto = req.body;
     try {
         await laborService.update(shopId,repairId,laborId,dto);
         return controllerResponse(res,HttpStatusCodes.OK,'Updated successfully');
