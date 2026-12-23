@@ -1,4 +1,4 @@
 export interface PayloadJWT{
-    id:string,
-    isAdmin:string | boolean
+    userId:number,
+    isAdmin:boolean
 }

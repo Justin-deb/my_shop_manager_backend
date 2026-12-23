@@ -11,24 +11,24 @@ userRouter.get('/user/all',
                 authorizeAdmin,
                 userController.findAll);
 
-userRouter.get('/user/id/:userId',
+userRouter.get('/id/:userId',
                 authenticate,
                 authorizeShopOwner,
                 validateSchema(schemas.findById),
                 userController.findById);
 
-userRouter.get('/user/email',
+userRouter.get('/email',
                 authenticate,
                 authorizeShopOwner,
                 validateSchema(schemas.findByEmail),
                 userController.findByEmail);
 
-userRouter.put('/user/update/:userId',
+userRouter.put('/update/:userId',
                 authenticate,
                 validateSchema(schemas.updateUser),
                 userController.update);
 
-userRouter.delete('/user/delete/:userId',
+userRouter.delete('/delete/:userId',
                 authenticate,
                 authorizeAdmin,
                 validateSchema(schemas.findById),

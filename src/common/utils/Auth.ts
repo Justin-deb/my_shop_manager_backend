@@ -26,7 +26,7 @@ export const authenticate = async (req:Request,res:Response,next:NextFunction) =
             return next(new UnauthroizeError('The Token Provided does not exists'));
         }
 
-        if(storedUser.userId !== decoded.id){
+        if(storedUser.userId !== decoded.userId.toString()){
             return next(new UnauthroizeError('The token provided does not belong to the user'));
         }
 
